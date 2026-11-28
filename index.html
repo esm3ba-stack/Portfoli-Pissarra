@@ -1055,6 +1055,19 @@ body.intro-on .intro{touch-action:pan-y}
 .brstroke{right:calc(var(--tw) * .93);width:auto}
 .brush:hover .brtool,.brush:focus-visible .brtool,.brushcta.in .brtool{left:calc(100% - var(--tw))}
 .brstroke{left:0;width:calc(100% - var(--tw) * .93)!important}
+/* round 20 */
+.fnote{font-family:var(--f-body);font-style:italic;font-weight:500;text-transform:none;letter-spacing:0;color:var(--acc-l);opacity:.9;margin-left:6px;font-size:.92em}
+/* brush now underlines the whole sentence: tip forward, stroke grows with the tip */
+.brush{display:inline-flex;width:fit-content;max-width:min(100%,1100px);align-items:stretch}
+.brtxt{font-size:clamp(26px,3.8vw,54px);text-wrap:balance}
+.brart{width:100%!important}
+.brstroke{left:0!important;width:100%!important;clip-path:inset(0 calc(100% - var(--tw) * .97) 0 0)}
+.brtool{left:0;transform:translateY(-50%) scaleX(-1) rotate(4deg)!important}
+.brush:hover .brtool,.brush:focus-visible .brtool,.brushcta.in .brtool{left:calc(100% - var(--tw))!important;transform:translateY(-50%) scaleX(-1) rotate(-3deg)!important}
+.brgo{align-self:center}
+.sec p+p{margin-top:.9em}
+.brtxt{font-size:clamp(24px,2.55vw,40px)}
+@media (min-width:861px){.brtxt{white-space:nowrap}}
 
 </style>
 </head>
@@ -1398,6 +1411,14 @@ const P = [
            "And you've been seeing the communication strategy of this portfolio as you scrolled down."]]],
     listH:["","",""], items:[], lab:lab('b1')});
 })();
+(function(){ const pf=P.find(p=>p.slug==='el-meu-portfoli'); if(!pf) return;
+  pf.meta=[]; pf.gal=[]; pf.hero=null; pf.noimg=true;
+  const J=a=>a.join('</p><p>');
+  pf.secs=[[["La idea","La idea","The idea"],[
+    J(["Llevo mucho tiempo editando mi portfolio.","Primero fue una humilde presentación de Canva con proyectos que ponía para tener volumen.","Cuando descubrí la IA copié la estructura de un portfolio que me gustó y se lo delegué por completo a la IA.","No cuidé el copy, la personalidad de la web, ni cómo quería transmitir realmente mi objetivo.","Que al final es que las personas que vean este portfolio puedan ver que detrás de esta estructura hay una persona que ha dedicado horas a pensar: qué poner, dónde ponerlo y cómo."]),
+    J(["Porto molt de temps editant el meu portfoli.","Primer va ser una humil presentació de Canva amb projectes que posava per tenir volum.","Quan vaig descobrir la IA vaig copiar l'estructura d'un portfoli que em va agradar i el vaig delegar per complet a la IA.","No vaig cuidar el copy, la personalitat de la web, ni com era que realment volia transmetre el meu objectiu.","Que al final és que les persones que vegin aquest portfoli puguin veure que darrere d'aquesta estructura hi ha una persona que hi ha dedicat hores a pensar: què posar, on posar i com."]),
+    J(["I've been editing my portfolio for a long time.","First it was a humble Canva presentation with projects I added just to have volume.","When I discovered AI, I copied the structure of a portfolio I liked and handed it over to AI completely.","I didn't take care of the copy, the site's personality, or how I really wanted to get my goal across.","Which, in the end, is that whoever sees this portfolio can tell that behind this structure there's a person who has spent hours thinking about what to put, where to put it and how."])]]];
+})();
 const T = (v,l)=> Array.isArray(v) ? pick(v,l) : v;
 const title = (p,l)=> T(p.title,l);
 
@@ -1435,7 +1456,7 @@ function contactHTML(l){
       <div class="frow"><label class="fld"><span class="mono">${pick(UI.fEmail,l)} *</span><input name="email" type="email" autocomplete="email" required maxlength="160"></label>
       <label class="fld"><span class="mono">${pick(UI.fTel,l)}</span><input name="telefon" type="tel" autocomplete="tel" inputmode="tel" maxlength="30"></label></div>
       <label class="fld"><span class="mono">${pick(UI.fWhy2,l)} *</span><textarea name="motiu" rows="5" required maxlength="3000" placeholder="${pick(UI.fWhyPh,l)}"></textarea></label>
-      <div class="frow"><label class="fld"><span class="mono">${pick(UI.fCP,l)} *</span><input name="cp" autocomplete="postal-code" required maxlength="12"></label>
+      <div class="frow"><label class="fld"><span class="mono">${pick(UI.fCP,l)} * <em class="fnote">${pick(["es pura curiosidad, no es nada personal","és pura curiositat, no és res personal","just curious, nothing personal"],l)}</em></span><input name="cp" autocomplete="postal-code" required maxlength="12"></label>
       <label class="fld"><span class="mono">${pick(UI.fCountry,l)} *</span><input name="pais" autocomplete="country-name" required maxlength="60" value="${pick(UI.fCountryDef,l)}"></label></div>
       <label class="hpf" aria-hidden="true">Web<input name="web" tabindex="-1" autocomplete="off"></label>
       <div class="fact"><button type="submit" class="btn">${pick(UI.fSend,l)} <span>→</span></button><span class="ferr mono" id="cferr" role="alert"></span></div>
@@ -1547,7 +1568,7 @@ function baHTML(p,l){
   <div class="baarrow mono" aria-hidden="true">↓</div>
   <div class="baa">${p.ba.after.map(k=>`<figure><img src="${IMG[k]}" alt="${pick(UI.baA,l)}" loading="lazy"></figure>`).join('')}<span class="mono taga">${pick(UI.baA,l)}</span></div></section>`;
 }
-const BRUSH=["Propón algún cartel aquí","Proposa algun cartell aquí","Suggest a poster here"];
+const BRUSH=["Propón algún deportista del que hacer un cartel aquí","Proposa algun esportista del que en fes un cartell aquí","Suggest an athlete for me to make a poster of here"];
 function brushHTML(l){
   return `<section class="brushcta"><a class="brush" href="${href(l,'contact')}">
     <span class="brtxt">${pick(BRUSH,l)}</span>
@@ -1582,10 +1603,10 @@ function projectHTML(l,slug){
     return `<section class="dblock"><div class="dbimgs n${b.imgs.length}${wide?' wide':''}" style="--ar:${A.toFixed(4)}">${b.imgs.map(k=>fig(k,pick(b.h,l),` style="flex:${ar(k).toFixed(4)} 1 0%"`)).join('')}</div>
       <div class="dbtxt"><span class="mono">${pick(b.h,l)}</span><p>${pick(b.t,l)}</p></div></section>`;}).join('')}</div>`:'';
   const gal = p.gal.length?`<div class="gal"><span class="mono">${pick(UI.gallery,l)}</span><div class="cols">${p.gal.map(k=>fig(k,title(p,l))).join('')}</div>${p.galCap?`<p class="galcap">${pick(p.galCap,l)}</p>`:''}</div>`:'';
-  return `<main><section class="ph"><div class="bg" style="background-image:url(${IMG[p.hero]})"></div><div class="bg2" style="background-image:url(${IMG[p.hero]})"></div>
+  return `<main><section class="ph${p.noimg?' noimg':''}">${p.noimg?'':`<div class="bg" style="background-image:url(${IMG[p.hero]})"></div><div class="bg2" style="background-image:url(${IMG[p.hero]})"></div>`}
     <div class="wrap"><a class="back mono" href="${href(l,'projects')}">← ${pick(UI.back,l)}</a>
     <div><h1 class="display">${title(p,l)}</h1><p class="hd">${pick(p.head,l)}</p></div></div></section>
-  <div class="wrap"><div class="facts">${facts}</div>${p.k3d?k3HTML(l):''}${kc}${p.ba?baHTML(p,l):''}
+  <div class="wrap">${facts?`<div class="facts">${facts}</div>`:''}${p.k3d?k3HTML(l):''}${kc}${p.ba?baHTML(p,l):''}
     <div class="body"><div class="mono" style="color:var(--muted)">/ ${pick(UI.about,l)}</div><div>${secs}${list}${res}</div></div>
     ${p.bb?bbHTML(l):''}${blocks}${gal}${p.phone3d?phone3dHTML(p,l):''}${p.brush?brushHTML(l):''}</div>
   </main>`;
