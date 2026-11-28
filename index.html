@@ -1015,6 +1015,47 @@ body.intro-on .intro{touch-action:pan-y}
 .gbolt{display:block!important;visibility:hidden;width:6px;height:10px;margin-left:-1px}
 .gico.chg .gbolt{visibility:visible}
 
+/* round 19 */
+.sc .top{align-items:center;justify-content:flex-start;gap:clamp(14px,1.6vw,22px)}
+.nlab{font-family:var(--f-body);font-weight:600;font-style:italic;font-size:clamp(15px,1.5vw,22px);line-height:1.15;letter-spacing:-.01em;color:var(--acc-l);max-width:16ch;text-wrap:balance}
+@media (max-width:860px){.nlab{font-size:14px}}
+/* brush CTA */
+.brushcta{display:flex;justify-content:center;padding-block:clamp(40px,7vw,90px) clamp(10px,3vw,30px)}
+.brush{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--acc-l);text-decoration:none;position:relative}
+.brtxt{font-family:var(--f-head);font-weight:800;font-size:clamp(28px,4.4vw,60px);letter-spacing:-.045em;line-height:1;color:var(--ink);position:relative;z-index:2;text-align:center}
+.brart{position:relative;display:block;width:min(520px,82vw);height:clamp(54px,7vw,70px)}
+.brstroke{position:absolute;inset:0;width:100%;height:100%;color:var(--acc-l);opacity:.85;clip-path:inset(0 100% 0 0);transition:clip-path .9s cubic-bezier(.3,.7,.2,1)}
+.brtool{position:absolute;top:50%;left:0;width:clamp(170px,24vw,250px);height:auto;color:#EEECE4;transform:translate(-4%,-50%) rotate(-6deg);transition:left .9s cubic-bezier(.3,.7,.2,1),transform .9s cubic-bezier(.3,.7,.2,1)}
+.brgo{font-family:var(--f-body);font-weight:600;font-size:22px;color:var(--acc-l);opacity:0;transform:translateX(-8px);transition:opacity .3s .6s,transform .3s .6s}
+.brush:hover .brstroke,.brush:focus-visible .brstroke,.brushcta.in .brstroke{clip-path:inset(0 0 0 0)}
+.brush:hover .brtool,.brush:focus-visible .brtool,.brushcta.in .brtool{left:calc(100% - clamp(170px,24vw,250px));transform:translate(4%,-50%) rotate(4deg)}
+.brush:hover .brgo,.brush:focus-visible .brgo{opacity:1;transform:none}
+.brush:hover .brtxt{color:var(--acc-l)}
+.brtxt{transition:color .3s}
+@media (prefers-reduced-motion:reduce){.brstroke,.brtool,.brgo{transition:none}}
+/* 3D phone in the La Grada page */
+.ph3d{margin-top:clamp(40px,6vw,80px)}
+.ph3d>.mono{display:block;margin-bottom:18px}
+.ph3stage{position:relative;height:clamp(620px,78vh,820px);border-radius:24px;overflow:hidden;perspective:1400px}
+.ph3stage .cov{border-radius:24px}
+.ph3stage .cov-gr .gp{transform:translate(-50%,-50%) scale(var(--gs,.7)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .18s ease-out}
+.ph3stage .cov-gr .gp::before{content:"";position:absolute;inset:0;border-radius:56px;background:linear-gradient(115deg,#8E959D,#5E656C 50%,#8A9198);transform:translateZ(-14px);box-shadow:0 0 0 1px rgba(0,0,0,.3)}
+.ph3stage .cov-gr .gp::after{content:"";position:absolute;inset:0;border-radius:56px;pointer-events:none;background:linear-gradient(calc(110deg + var(--ry,0deg)*2),rgba(255,255,255,.22),rgba(255,255,255,0) 40%);transform:translateZ(1px)}
+.ph3stage .cov-gr .gbz{transform:translateZ(.5px)}
+.ph3stage .cov-gr::before{display:none}
+@media (max-width:860px){.ph3stage{height:620px}}
+
+/* video mode: the closing line over the last seconds of the AI video */
+.cov-rx.isvid .rxcap{display:block;transform:translateX(-50%);opacity:0;transition:opacity .6s ease,transform .6s ease;z-index:5}
+.cov-rx.isvid.capon .rxcap{opacity:1}
+/* fixes: real perspective for the 3D phone; the paint stroke ends at the bristles */
+.ph3stage .cov{perspective:1100px}
+.brart{--tw:clamp(120px,17vw,200px)}
+.brtool{width:var(--tw)}
+.brstroke{right:calc(var(--tw) * .93);width:auto}
+.brush:hover .brtool,.brush:focus-visible .brtool,.brushcta.in .brtool{left:calc(100% - var(--tw))}
+.brstroke{left:0;width:calc(100% - var(--tw) * .93)!important}
+
 </style>
 </head>
 <body>
@@ -1323,6 +1364,40 @@ const P = [
   const o=[by('disseny-esportiu'),by('romo-matcha-motion'),by('la-grada')];
   o[0].cov='posters'; o[1].cov='romo'; o[2].cov='grada';
   P.length=0; o.forEach((p,i)=>{ p.n=String(i+1).padStart(2,'0'); P.push(p); }); })();
+(function(){ const by=s=>P.find(p=>p.slug===s), M=UI.maps;
+  // labels next to the project number
+  const lab=k=>M.map(m=>m[k]);
+  const sp=by('disseny-esportiu'), ro=by('romo-matcha-motion'), gr=by('la-grada');
+  sp.lab=lab('b2'); ro.lab=lab('b2');
+  gr.lab=["Y este tiene algo interesante","I aquest alguna cosa d'interessant té","And this one has something interesting"];
+  // 01 · card text, sports instead of teams, brush CTA
+  sp.short=sp.secs[0][1].slice();
+  sp.meta=sp.meta.map(m=>/Equip|Team/.test(m[0][1]+m[0][2]) ? [["Deportes","Esports","Sports"],["Fútbol y baloncesto","Futbol i bàsquet","Football and basketball"]] : m);
+  sp.brush=true;
+  // 02 · CHOOSE BETTER, new card text, no 33 cl / 3 cans
+  ro.head=["CHOOSE BETTER","CHOOSE BETTER","CHOOSE BETTER"];
+  ro.short=["Rediseño del packaging de una marca de bebidas energéticas naturales. Originarios de la provincia de Girona.",
+            "Redisseny del packaging d'una marca de begudes energètiques naturals. Originaris a la província de Girona.",
+            "Packaging redesign for a natural energy drink brand. Originally from the province of Girona."];
+  ro.meta=ro.meta.map(m=>[m[0], m[1].map(v=>v.replace(/\s*·\s*(lata de 33 cl|llauna de 33 cl|33 cl can)/,'').replace(/^(3 latas|3 llaunes|3 cans)\s*·\s*/,'').replace(/^./,c=>c.toUpperCase()))]);
+  // 03 · the gallery becomes the prototype in 3D
+  gr.gal=[]; gr.phone3d=true;
+  // 04 · this portfolio
+  IMG.pf_cover='preview.jpg'; IMGDIM.pf_cover=[1200,627];
+  ['pf_1','pf_2','pf_3'].forEach(k=>{ IMG[k]=`img/${k}.webp`; IMGDIM[k]=[1440,900]; });
+  P.push({slug:'el-meu-portfoli', n:'04', color:'#E9D27A', card:'pf_cover', hero:'pf_cover', gal:['pf_1','pf_2','pf_3'],
+    tag:["ESTRATEGIA COMUNICATIVA","ESTRATÈGIA COMUNICATIVA","COMMUNICATION STRATEGY"],
+    title:["Mi portfolio","El meu portfoli","My portfolio"],
+    head:["","",""],
+    short:["Y la estrategia comunicativa de este portfolio la has ido viendo a medida que bajabas.",
+           "I l'estratègia comunicativa d'aquest portfoli l'has anat veient a mesura que baixaves.",
+           "And you've been seeing the communication strategy of this portfolio as you scrolled down."],
+    meta:[[["Tipo","Tipus","Type"],["Portfolio web","Portfoli web","Web portfolio"]],[["Formato","Format","Format"],["Web de una sola página","Web d'una sola pàgina","Single-page website"]]],
+    secs:[[["La idea","La idea","The idea"],["Y la estrategia comunicativa de este portfolio la has ido viendo a medida que bajabas.",
+           "I l'estratègia comunicativa d'aquest portfoli l'has anat veient a mesura que baixaves.",
+           "And you've been seeing the communication strategy of this portfolio as you scrolled down."]]],
+    listH:["","",""], items:[], lab:lab('b1')});
+})();
 const T = (v,l)=> Array.isArray(v) ? pick(v,l) : v;
 const title = (p,l)=> T(p.title,l);
 
@@ -1385,7 +1460,7 @@ function mapsHTML(l){
       <div class="vrow"><p class="verdict"><span class="vg">${M.v1}</span> <em>${M.v2}</em></p>
       <a class="exit" href="https://www.google.com" aria-label="${M.x}"><svg class="exarrow" viewBox="0 0 120 70" aria-hidden="true"><path d="M4 56 C 34 70 74 58 96 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-dasharray="8 7" stroke-linecap="round" filter="url(#chalkf)"/><path d="M82 26 L98 20 L101 37" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#chalkf)"/></svg><svg class="exx" viewBox="0 0 60 60" aria-hidden="true"><rect x="5" y="5" width="50" height="50" rx="9" fill="none" stroke="currentColor" stroke-width="3" filter="url(#chalkf)"/><path d="M19 19 L41 41 M41 19 L19 41" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" filter="url(#chalkf)"/></svg></a></div></div>
     <div class="map m2"><h2 class="node">${M.b}</h2>${BRANCHES}
-      <ul class="leaves"><li><a href="${pj}">${M.b1}</a></li><li><a href="${pj}">${M.b2}</a></li><li><a href="${href(l,'la-grada')}">${M.b3}</a></li></ul></div>
+      <ul class="leaves"><li><a href="${href(l,'el-meu-portfoli')}">${M.b1}</a></li><li><a href="${href(l,'disseny-esportiu')}">${M.b2}</a></li><li><a href="${href(l,'la-grada')}">${M.b3}</a></li></ul></div>
   </div>`;
 }
 function portraitHTML(){
@@ -1438,8 +1513,8 @@ function projectsHTML(l){
   const stack=P.map((p,i)=>{
     const dk = true;
     return `<article class="sc ${dk?'dk':''}" style="--i:${i};background:${BG[i]}">
-      <a class="t" href="${href(l,p.slug)}"><div class="top"><span class="num display">${p.n}</span></div>
-        <div><h3 class="display">${title(p,l)}</h3><div class="h">${pick(p.head,l)}</div><p class="d">${pick(p.short,l)}</p>
+      <a class="t" href="${href(l,p.slug)}"><div class="top"><span class="num display">${p.n}</span>${p.lab?`<span class="nlab">${pick(p.lab,l)}</span>`:''}</div>
+        <div><h3 class="display">${title(p,l)}</h3>${pick(p.head,l)?`<div class="h">${pick(p.head,l)}</div>`:''}<p class="d">${pick(p.short,l)}</p>
         <span class="link">${pick(UI.view,l)} <span>↗</span></span></div></a>
       <div class="imw">${coverHTML(p,l)}<i class="bar" style="background:${p.color}"></i></div></article>`;}).join('');
   return `<main><section class="wrap phd projects"><h2 class="display sech">${pick(UI.nav[0],l)}</h2><p class="secsub">${pick(UI.projH,l)}</p></section>
@@ -1472,6 +1547,26 @@ function baHTML(p,l){
   <div class="baarrow mono" aria-hidden="true">↓</div>
   <div class="baa">${p.ba.after.map(k=>`<figure><img src="${IMG[k]}" alt="${pick(UI.baA,l)}" loading="lazy"></figure>`).join('')}<span class="mono taga">${pick(UI.baA,l)}</span></div></section>`;
 }
+const BRUSH=["Propón algún cartel aquí","Proposa algun cartell aquí","Suggest a poster here"];
+function brushHTML(l){
+  return `<section class="brushcta"><a class="brush" href="${href(l,'contact')}">
+    <span class="brtxt">${pick(BRUSH,l)}</span>
+    <span class="brart" aria-hidden="true">
+      <svg class="brstroke" viewBox="0 0 520 70" preserveAspectRatio="none"><path d="M10 40 C 90 22 170 52 250 36 S 420 24 510 38" fill="none" stroke="currentColor" stroke-width="30" stroke-linecap="round" filter="url(#chalkf)"/></svg>
+      <svg class="brtool" viewBox="0 0 300 64">
+        <g filter="url(#chalkf)">
+          <path d="M120 24 C 170 18 250 20 284 26 C 294 28 294 36 284 38 C 250 44 170 46 120 40 Z" fill="none" stroke="#C99A5B" stroke-width="3"/>
+          <path d="M140 30 C 190 28 240 29 272 31" fill="none" stroke="#C99A5B" stroke-width="1.6" opacity=".6"/>
+          <path d="M84 20 L122 22 L122 42 L84 44 Z" fill="none" stroke="#D9D6CC" stroke-width="3"/>
+          <path d="M94 21 L94 43 M106 21.5 L106 42.5" stroke="#D9D6CC" stroke-width="1.6" opacity=".7"/>
+          <path d="M84 22 C 60 18 30 16 8 30 C 30 46 60 46 84 42" fill="none" stroke="currentColor" stroke-width="3"/>
+          <path d="M80 26 C 56 24 34 24 16 31 M80 32 C 54 32 34 32 12 33 M80 38 C 56 40 36 40 18 36" stroke="currentColor" stroke-width="1.8" opacity=".75" fill="none"/>
+        </g></svg></span>
+    <span class="brgo" aria-hidden="true">→</span></a></section>`;
+}
+function phone3dHTML(p,l){
+  return `<section class="ph3d"><span class="mono">${pick(UI.gallery,l)}</span><div class="ph3stage">${coverHTML(p,l)}</div></section>`;
+}
 function projectHTML(l,slug){
   const i=P.findIndex(p=>p.slug===slug), p=P[i];
   const fig=(k,alt,extra='')=>`<figure${extra}><img src="${IMG[k]}" alt="${alt}" loading="lazy"${IMGDIM[k]?` width="${IMGDIM[k][0]}" height="${IMGDIM[k][1]}"`:''}></figure>`;
@@ -1492,7 +1587,7 @@ function projectHTML(l,slug){
     <div><h1 class="display">${title(p,l)}</h1><p class="hd">${pick(p.head,l)}</p></div></div></section>
   <div class="wrap"><div class="facts">${facts}</div>${p.k3d?k3HTML(l):''}${kc}${p.ba?baHTML(p,l):''}
     <div class="body"><div class="mono" style="color:var(--muted)">/ ${pick(UI.about,l)}</div><div>${secs}${list}${res}</div></div>
-    ${p.bb?bbHTML(l):''}${blocks}${gal}</div>
+    ${p.bb?bbHTML(l):''}${blocks}${gal}${p.phone3d?phone3dHTML(p,l):''}${p.brush?brushHTML(l):''}</div>
   </main>`;
 }
 /* ---------- ANdevant brandbook: inline slides + floating large view ---------- */
@@ -2219,7 +2314,7 @@ function initRomoVideo(root, L, src){
   // page colour follows the video: average of a tiny copy of the frame
   const pc=document.createElement('canvas'); pc.width=pc.height=12; const pcx=pc.getContext('2d',{willReadFrequently:true});
   let lastC=0;
-  const tick=(now)=>{ const D=v.duration||1; fill.style.width=(v.currentTime/D*100).toFixed(2)+'%'; tm.textContent=`${fmt(v.currentTime)} / ${fmt(D)}`;
+  const tick=(now)=>{ const D=v.duration||1; root.classList.toggle('capon', !!v.duration && v.currentTime/D>.84); fill.style.width=(v.currentTime/D*100).toFixed(2)+'%'; tm.textContent=`${fmt(v.currentTime)} / ${fmt(D)}`;
     if(now-lastC>120 && v.duration){ lastC=now; window.__RXC=rxColorAt(v.currentTime/v.duration*10); }
     requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
@@ -2432,14 +2527,29 @@ function initPosters(root){
   root.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){target=Math.round(target)+1;nextAt=performance.now()+4200;} if(e.key==='ArrowLeft'){target=Math.round(target)-1;nextAt=performance.now()+4200;} });
 }
 
+/* ===== 3D phone (La Grada page) and brush CTA ===== */
+function init3d(){
+  document.querySelectorAll('.ph3stage:not([data-t3])').forEach(st=>{ st.dataset.t3='1';
+    let tx=0,ty=0,cx=0,cy=0,hover=false,raf=0,vis=false;
+    const cov=()=>st.querySelector('.cov-gr');
+    const loop=(now)=>{ if(!hover){ tx=Math.sin(now/1800)*22; ty=Math.sin(now/2600)*8; }
+      cx+=(tx-cx)*.08; cy+=(ty-cy)*.08; const c=cov(); if(c){ c.style.setProperty('--ry',cx.toFixed(2)+'deg'); c.style.setProperty('--rx',cy.toFixed(2)+'deg'); }
+      raf = vis&&!RM ? requestAnimationFrame(loop) : 0; };
+    onVisible(st,v=>{ vis=v; if(v&&!raf&&!RM) raf=requestAnimationFrame(loop); });
+    st.addEventListener('pointermove',e=>{ const r=st.getBoundingClientRect(); hover=true; tx=((e.clientX-r.left)/r.width-.5)*36; ty=-((e.clientY-r.top)/r.height-.5)*22; });
+    st.addEventListener('pointerleave',()=>{ hover=false; });
+  });
+  if(matchMedia('(hover:none)').matches) document.querySelectorAll('.brushcta:not([data-t3])').forEach(b=>{ b.dataset.t3='1';
+    const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ b.classList.add('in'); io.disconnect(); } }),{threshold:.6}); io.observe(b); });
+}
 /* ===== wiring ===== */
 function initCovers(){
   document.querySelectorAll('[data-cov]:not([data-ready])').forEach(el=>{ el.dataset.ready='1';
     const ty=el.dataset.cov; let L={}; try{ L=JSON.parse(el.dataset.l||'{}'); }catch(_){}
     try{ if(ty==='grada') initGrada(el); else if(ty==='romo') initRomo(el,L); else if(ty==='posters') initPosters(el); }catch(err){ console.error('cover',ty,err); } });
 }
-let q=0; new MutationObserver(()=>{ if(!q) q=requestAnimationFrame(()=>{ q=0; initCovers(); }); }).observe(document.getElementById('app')||document.body,{childList:true,subtree:true});
-initCovers();
+let q=0; new MutationObserver(()=>{ if(!q) q=requestAnimationFrame(()=>{ q=0; initCovers(); init3d(); }); }).observe(document.getElementById('app')||document.body,{childList:true,subtree:true});
+initCovers(); init3d();
 })();
 
 render();
