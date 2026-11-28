@@ -1068,6 +1068,15 @@ body.intro-on .intro{touch-action:pan-y}
 .sec p+p{margin-top:.9em}
 .brtxt{font-size:clamp(24px,2.55vw,40px)}
 @media (min-width:861px){.brtxt{white-space:nowrap}}
+/* round 21: brush back to bristles-left; the tip ends exactly at the end of the sentence, the handle hangs past it */
+.brush{--tw:clamp(120px,17vw,200px);max-width:none}
+.brushcta{overflow-x:clip}
+.brstroke{clip-path:inset(0 100% 0 0)}
+.brtool{left:calc(var(--tw) * -.03)!important;transform:translateY(-50%) rotate(-6deg)!important}
+.brush:hover .brstroke,.brush:focus-visible .brstroke,.brushcta.in .brstroke{clip-path:inset(0 0 0 0)}
+.brush:hover .brtool,.brush:focus-visible .brtool,.brushcta.in .brtool{left:calc(100% - var(--tw) * .03)!important;transform:translateY(-50%) rotate(3deg)!important}
+@media (max-width:860px){.brush{max-width:calc(100% - var(--tw))}}
+.brush{margin-right:calc(var(--tw) * .97)}
 
 </style>
 </head>
@@ -1568,7 +1577,7 @@ function baHTML(p,l){
   <div class="baarrow mono" aria-hidden="true">↓</div>
   <div class="baa">${p.ba.after.map(k=>`<figure><img src="${IMG[k]}" alt="${pick(UI.baA,l)}" loading="lazy"></figure>`).join('')}<span class="mono taga">${pick(UI.baA,l)}</span></div></section>`;
 }
-const BRUSH=["Propón algún deportista del que hacer un cartel aquí","Proposa algun esportista del que en fes un cartell aquí","Suggest an athlete for me to make a poster of here"];
+const BRUSH=["Propón algún deportista del que tenga que hacer un cartel AQUÍ","Proposa algun esportista del que haig de fer un cartell AQUÍ","Suggest an athlete I should make a poster of HERE"];
 function brushHTML(l){
   return `<section class="brushcta"><a class="brush" href="${href(l,'contact')}">
     <span class="brtxt">${pick(BRUSH,l)}</span>
