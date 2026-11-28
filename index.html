@@ -1077,6 +1077,14 @@ body.intro-on .intro{touch-action:pan-y}
 .brush:hover .brtool,.brush:focus-visible .brtool,.brushcta.in .brtool{left:calc(100% - var(--tw) * .03)!important;transform:translateY(-50%) rotate(3deg)!important}
 @media (max-width:860px){.brush{max-width:calc(100% - var(--tw))}}
 .brush{margin-right:calc(var(--tw) * .97)}
+/* round 22: charging cable */
+.gcable{position:absolute;left:50%;top:calc(100% - 10px);width:120px;height:460px;transform:translate(-50%,110%);opacity:0;pointer-events:none;z-index:-1;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .3s ease}
+.cov-gr.charging .gcable{transform:translate(-50%,0);opacity:1}
+@media (prefers-reduced-motion:reduce){.gcable{transition:none}}
+.cov-gr:not(.peek) .gp{transition:top .7s cubic-bezier(.2,.8,.2,1)}
+.cov-gr.charging:not(.peek) .gp{top:43%}
+.ph3stage .cov-gr.charging .gp{top:44%}
+.cov-gr.charging:not(.peek) .gp{top:45.5%}
 
 </style>
 </head>
@@ -1509,6 +1517,22 @@ const PCOL={"sp_lamine": "#233A76", "sp_ounahi": "#B7081B", "sp_hugo": "#133528"
 const COVL={hint:["Demo interactiva · tócala","Demo interactiva · toca-la","Interactive demo · tap it"],
   play:["Reproducir","Reprodueix","Play"],pause:["Pausa","Pausa","Pause"],full:["Pantalla completa","Pantalla completa","Full screen"],exit:["Salir de pantalla completa","Surt de la pantalla completa","Exit full screen"],
   seek:["Progreso del vídeo","Progrés del vídeo","Video progress"],fan:["Carteles deportivos","Cartells esportius","Sports posters"]};
+const CABLE=`<svg class="gcable" viewBox="0 0 120 460" aria-hidden="true">
+  <defs>
+    <linearGradient id="cbM" x1="0" x2="1"><stop offset="0" stop-color="#6E747A"/><stop offset=".35" stop-color="#E9ECEF"/><stop offset=".6" stop-color="#B8BEC4"/><stop offset="1" stop-color="#5B6167"/></linearGradient>
+    <linearGradient id="cbP" x1="0" x2="1"><stop offset="0" stop-color="#C9CDD1"/><stop offset=".3" stop-color="#FFFFFF"/><stop offset=".62" stop-color="#F1F2F3"/><stop offset="1" stop-color="#AEB3B8"/></linearGradient>
+    <linearGradient id="cbC" x1="0" x2="1"><stop offset="0" stop-color="#BFC4C9"/><stop offset=".35" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#ECEEF0"/><stop offset="1" stop-color="#A9AEB3"/></linearGradient>
+    <filter id="cbS" x="-50%" y="-10%" width="200%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000" flood-opacity=".35"/></filter>
+  </defs>
+  <g filter="url(#cbS)">
+    <path d="M60 96 C 60 170 44 210 50 270 C 56 330 74 370 70 460" fill="none" stroke="url(#cbC)" stroke-width="13" stroke-linecap="round"/>
+    <path d="M57 98 C 57 170 41 210 47 270 C 53 330 71 370 67 460" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2.5"/>
+    <path d="M49 74 L71 74 L68 100 Q60 104 52 100 Z" fill="url(#cbP)"/>
+    <rect x="42" y="12" width="36" height="66" rx="9" fill="url(#cbP)"/>
+    <rect x="46" y="16" width="5" height="56" rx="2.5" fill="#fff" opacity=".8"/>
+    <rect x="47" y="0" width="26" height="14" rx="4" fill="url(#cbM)"/>
+    <rect x="50" y="4" width="20" height="3" rx="1.5" fill="#2A2E32" opacity=".7"/>
+  </g></svg>`;
 function coverHTML(p,l){
   if(p.cov==='grada'){
     const tabs=[['home','Inicio'],['grada','La Grada'],['cal','Partidos'],['card','Abonos'],['team','Equipos'],['more','Más']];
@@ -1517,7 +1541,7 @@ function coverHTML(p,l){
       <div class="gp" role="group" aria-label="Prototip de l'app La Grada"><i class="gsd gsd-a"></i><i class="gsd gsd-u"></i><i class="gsd gsd-d"></i><i class="gsd gsd-p"></i><div class="gbz"><div class="gscr"><div class="gisl"></div>
       <div class="gstat"><span class="gclk">9:41</span><span class="gico"><svg class="gsig" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg class="gwifi" viewBox="0 0 16 12" aria-hidden="true"><path d="M8 11.6 5.6 9.2a3.4 3.4 0 0 1 4.8 0zM3.5 7.1a6.4 6.4 0 0 1 9 0l-1.4 1.4a4.4 4.4 0 0 0-6.2 0zM1.3 4.9a9.5 9.5 0 0 1 13.4 0l-1.4 1.4a7.5 7.5 0 0 0-10.6 0z"/></svg><span class="gbat" role="img" aria-label="Bateria"><i></i><b></b></span><svg class="gbolt" viewBox="0 0 8 12" aria-hidden="true"><path d="M4.9 0 .4 6.7h3l-1 5.3L7.6 5H4.5z"/></svg></span></div>
       <div class="gview"></div><nav class="gtab">${tabs.map(([k,n])=>`<button type="button" data-tab="${k}"${k==='grada'?' aria-current="true"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>${n}</button>`).join('')}</nav>
-      <div class="gtoast" role="status" aria-live="polite"></div></div></div></div></div>`;
+      <div class="gtoast" role="status" aria-live="polite"></div></div></div>${CABLE}</div></div>`;
   }
   if(p.cov==='romo'){
     const L=JSON.stringify({play:pick(COVL.play,l),pause:pick(COVL.pause,l),full:pick(COVL.full,l),exit:pick(COVL.exit,l)}).replace(/'/g,'&#39;');
@@ -2270,7 +2294,7 @@ function initGrada(root){
     clk.textContent=`${h}:${m}`; };
   tick(); setInterval(tick,1000);
   const showBat=(b)=>{ const lv=Math.round(b.level*100); batN.textContent=lv; bat.style.setProperty('--k',(Math.max(4,lv)/100).toFixed(3)); batF.style.width=Math.max(4,lv)+'%';
-    bat.classList.toggle('chg',!!b.charging); root.querySelector('.gico').classList.toggle('chg',!!b.charging); bat.classList.toggle('low',!b.charging&&lv<=20); bat.classList.add('known'); bat.setAttribute('aria-label',`Bateria ${lv}%${b.charging?' (carregant)':''}`); };
+    bat.classList.toggle('chg',!!b.charging); root.classList.toggle('charging',!!b.charging); root.querySelector('.gico').classList.toggle('chg',!!b.charging); bat.classList.toggle('low',!b.charging&&lv<=20); bat.classList.add('known'); bat.setAttribute('aria-label',`Bateria ${lv}%${b.charging?' (carregant)':''}`); };
   if(navigator.getBattery){ navigator.getBattery().then(b=>{ showBat(b); ['levelchange','chargingchange'].forEach(ev=>b.addEventListener(ev,()=>showBat(b))); }).catch(()=>{}); }
   // fit the phone into the cover
   const fit=()=>{ const r=root.getBoundingClientRect(); if(!r.width) return;
