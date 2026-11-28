@@ -1477,7 +1477,7 @@ function contactHTML(l){
       <div class="frow"><label class="fld"><span class="mono">${pick(UI.fEmail,l)} *</span><input name="email" type="email" autocomplete="email" required maxlength="160"></label>
       <label class="fld"><span class="mono">${pick(UI.fTel,l)}</span><input name="telefon" type="tel" autocomplete="tel" inputmode="tel" maxlength="30"></label></div>
       <label class="fld"><span class="mono">${pick(UI.fWhy2,l)} *</span><textarea name="motiu" rows="5" required maxlength="3000" placeholder="${pick(UI.fWhyPh,l)}"></textarea></label>
-      <div class="frow"><label class="fld"><span class="mono">${pick(UI.fCP,l)} * <em class="fnote">${pick(["es pura curiosidad, no es nada personal","és pura curiositat, no és res personal","just curious, nothing personal"],l)}</em></span><input name="cp" autocomplete="postal-code" required maxlength="12"></label>
+      <div class="frow"><label class="fld"><span class="mono">${pick(UI.fCP,l)} * <em class="fnote">${pick(["es pura curiosidad, no es nada personal","és pura curiositat, no és pas res personal","just curious, nothing personal"],l)}</em></span><input name="cp" autocomplete="postal-code" required maxlength="12"></label>
       <label class="fld"><span class="mono">${pick(UI.fCountry,l)} *</span><input name="pais" autocomplete="country-name" required maxlength="60" value="${pick(UI.fCountryDef,l)}"></label></div>
       <label class="hpf" aria-hidden="true">Web<input name="web" tabindex="-1" autocomplete="off"></label>
       <div class="fact"><button type="submit" class="btn">${pick(UI.fSend,l)} <span>→</span></button><span class="ferr mono" id="cferr" role="alert"></span></div>
