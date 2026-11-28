@@ -1085,6 +1085,10 @@ body.intro-on .intro{touch-action:pan-y}
 .cov-gr.charging:not(.peek) .gp{top:43%}
 .ph3stage .cov-gr.charging .gp{top:44%}
 .cov-gr.charging:not(.peek) .gp{top:45.5%}
+.cov-gr .gp{transition:top .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+/* phone viewers: while charging the hint moves to the top so the cable stays clear */
+.cov-gr.narrow.charging .covhint{top:10px;bottom:auto;left:50%;transform:translateX(-50%);white-space:nowrap}
+.cov-gr.narrow.charging .gp{top:50%}
 
 </style>
 </head>
@@ -2294,13 +2298,15 @@ function initGrada(root){
     clk.textContent=`${h}:${m}`; };
   tick(); setInterval(tick,1000);
   const showBat=(b)=>{ const lv=Math.round(b.level*100); batN.textContent=lv; bat.style.setProperty('--k',(Math.max(4,lv)/100).toFixed(3)); batF.style.width=Math.max(4,lv)+'%';
-    bat.classList.toggle('chg',!!b.charging); root.classList.toggle('charging',!!b.charging); root.querySelector('.gico').classList.toggle('chg',!!b.charging); bat.classList.toggle('low',!b.charging&&lv<=20); bat.classList.add('known'); bat.setAttribute('aria-label',`Bateria ${lv}%${b.charging?' (carregant)':''}`); };
+    bat.classList.toggle('chg',!!b.charging); root.classList.toggle('charging',!!b.charging); requestAnimationFrame(()=>{ try{ fit(); }catch(_){} }); root.querySelector('.gico').classList.toggle('chg',!!b.charging); bat.classList.toggle('low',!b.charging&&lv<=20); bat.classList.add('known'); bat.setAttribute('aria-label',`Bateria ${lv}%${b.charging?' (carregant)':''}`); };
   if(navigator.getBattery){ navigator.getBattery().then(b=>{ showBat(b); ['levelchange','chargingchange'].forEach(ev=>b.addEventListener(ev,()=>showBat(b))); }).catch(()=>{}); }
   // fit the phone into the cover
   const fit=()=>{ const r=root.getBoundingClientRect(); if(!r.width) return;
     let s=Math.min(r.height*.9/660, r.width*.86/320); const narrow=r.width<620;
-    if(narrow) s=Math.max(s, Math.min(.76, r.width*.7/320));
-    root.style.setProperty('--gs',s.toFixed(4)); root.classList.toggle('peek', narrow && s*660>r.height*.94); };
+    const chg=root.classList.contains('charging');
+    if(narrow && !chg) s=Math.max(s, Math.min(.76, r.width*.7/320));
+    if(chg) s=Math.min(s, r.height*(narrow?.72:.78)/660);   // charging: the whole phone fits, with room for the cable
+    root.style.setProperty('--gs',s.toFixed(4)); root.classList.toggle('peek', !chg && narrow && s*660>r.height*.94); root.classList.toggle('narrow', narrow); };
   new ResizeObserver(fit).observe(root); fit();
 }
 
