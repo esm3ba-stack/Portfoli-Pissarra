@@ -1089,6 +1089,8 @@ body.intro-on .intro{touch-action:pan-y}
 /* phone viewers: while charging the hint moves to the top so the cable stays clear */
 .cov-gr.narrow.charging .covhint{top:10px;bottom:auto;left:50%;transform:translateX(-50%);white-space:nowrap}
 .cov-gr.narrow.charging .gp{top:50%}
+/* brush CTA: AQUÍ a step up and in the site yellow */
+.brtxt .brk{font:inherit;font-size:1.32em;color:var(--acc-l);letter-spacing:-.035em;white-space:nowrap}
 
 </style>
 </head>
@@ -1605,10 +1607,10 @@ function baHTML(p,l){
   <div class="baarrow mono" aria-hidden="true">↓</div>
   <div class="baa">${p.ba.after.map(k=>`<figure><img src="${IMG[k]}" alt="${pick(UI.baA,l)}" loading="lazy"></figure>`).join('')}<span class="mono taga">${pick(UI.baA,l)}</span></div></section>`;
 }
-const BRUSH=["Propón algún deportista del que tenga que hacer un cartel AQUÍ","Proposa algun esportista del que haig de fer un cartell AQUÍ","Suggest an athlete I should make a poster of HERE"];
+const BRUSH=["Propón algún deportista del que tenga que hacer un cartel AQUÍ","Proposa algun esportista del que hauria de fer un cartell AQUÍ","Suggest an athlete I should make a poster of HERE"];
 function brushHTML(l){
   return `<section class="brushcta"><a class="brush" href="${href(l,'contact')}">
-    <span class="brtxt">${pick(BRUSH,l)}</span>
+    <span class="brtxt">${pick(BRUSH,l).replace(/(AQUÍ|HERE)$/,'<b class="brk">$1</b>')}</span>
     <span class="brart" aria-hidden="true">
       <svg class="brstroke" viewBox="0 0 520 70" preserveAspectRatio="none"><path d="M10 40 C 90 22 170 52 250 36 S 420 24 510 38" fill="none" stroke="currentColor" stroke-width="30" stroke-linecap="round" filter="url(#chalkf)"/></svg>
       <svg class="brtool" viewBox="0 0 300 64">
