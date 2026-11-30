@@ -1091,6 +1091,12 @@ body.intro-on .intro{touch-action:pan-y}
 .cov-gr.narrow.charging .gp{top:50%}
 /* brush CTA: AQUÍ a step up and in the site yellow */
 .brtxt .brk{font:inherit;font-size:1.32em;color:var(--acc-l);letter-spacing:-.035em;white-space:nowrap}
+/* round 20: project numbers never clipped by the grain mask */
+.sc .num{line-height:1;padding:.06em .08em .02em .02em;margin:-.1em -.08em -.06em -.02em}
+/* label beside the number, repeated top-right inside the project */
+.phtop{display:flex;align-items:flex-start;justify-content:space-between;gap:24px}
+.phlab{font-family:var(--f-body);font-weight:600;font-style:italic;font-size:clamp(15px,1.5vw,22px);line-height:1.15;letter-spacing:-.01em;color:var(--acc-l);max-width:18ch;text-align:right;text-wrap:balance}
+@media (max-width:860px){.phlab{font-size:14px;max-width:16ch}}
 
 </style>
 </head>
@@ -1114,7 +1120,7 @@ const UI = {
   heroP:["Soy Pol Esteba, estudiante de Marketing y Publicidad en Girona. Me muevo entre estrategia, diseño gráfico y automatización para que las marcas se vean y funcionen mejor.","Sóc en Pol Esteba, estudiant de Màrqueting i Publicitat a Girona. Em moc entre estratègia, disseny gràfic i automatització perquè les marques es vegin i funcionin millor.","I'm Pol Esteba, a Marketing and Advertising student in Girona. I work across strategy, graphic design and automation so brands look and work better."],
   cta:["Ver mis proyectos","Ensenya'm què saps fer","See my projects"],
   photo:["TU FOTO AQUÍ","LA TEVA FOTO AQUÍ","YOUR PHOTO HERE"],
-  projH:["Veo que te interesa lo que hago…","Veig que t'interessa el que faig…","I see you're into what I do…"],
+  projH:["¿Te he generado curiosidad?","Que t'he generat curiositat?","Got you curious?"],
   view:["Ver proyecto","Veure projecte","View project"],
   aboutLabel:["/ SOBRE MÍ","/ SOBRE MI","/ ABOUT ME"],
   aboutH:["Qué cotilla, ¿no?","Que xafarder/a, no?","Nosy, aren't you?"],
@@ -1222,8 +1228,8 @@ const P = [
   tag:["PACKAGING · REDES SOCIALES","PACKAGING · XARXES SOCIALS","PACKAGING · SOCIAL MEDIA"],
   title:"Romo Matcha Motion",
   head:["Tres sabores, tres mundos de color.","Tres sabors, tres móns de color.","Three flavors, three color worlds."],
-  short:["Rediseño de las latas de una bebida con matcha y café: de una lata azul marino igual para los tres sabores a una lata con color propio para cada uno, presentada en piezas para redes.","Redisseny de les llaunes d'una beguda amb matcha i cafè: d'una llauna blau marí igual per als tres sabors a una llauna amb color propi per a cadascun, presentada en peces per a xarxes.","A redesign of the cans for a matcha and coffee drink: from one navy can for all three flavors to a can with its own color for each, presented in social media pieces."],
-  meta:[[["TIPO","TIPUS","TYPE"],["Rediseño de packaging y piezas para redes","Redisseny de packaging i peces per a xarxes","Packaging redesign and social pieces"]],
+  short:["Rediseño ficticio de las latas de una bebida con matcha y café: de una lata azul marino igual para los tres sabores a una lata con color propio para cada uno, presentada en piezas para redes.","Redisseny fictici de les llaunes d'una beguda amb matcha i cafè: d'una llauna blau marí igual per als tres sabors a una llauna amb color propi per a cadascun, presentada en peces per a xarxes.","A fictional redesign of the cans for a matcha and coffee drink: from one navy can for all three flavors to a can with its own color for each, presented in social media pieces."],
+  meta:[[["TIPO","TIPUS","TYPE"],["Rediseño ficticio de packaging y piezas para redes","Redisseny fictici de packaging i peces per a xarxes","Fictional packaging redesign and social pieces"]],
         [["PRODUCTO","PRODUCTE","PRODUCT"],["Bebida con matcha y café · lata de 33 cl","Beguda amb matcha i cafè · llauna de 33 cl","Matcha and coffee drink · 33 cl can"]],
         [["FORMATO","FORMAT","FORMAT"],["3 latas · piezas verticales 4:5","3 llaunes · peces verticals 4:5","3 cans · vertical 4:5 pieces"]]],
   secs:[[["ANTES","ABANS","BEFORE"],["Las latas originales eran azul marino para todos los sabores. Lo único que los diferenciaba era una pequeña ilustración de la fruta y el nombre del sabor, así que en el lineal costaba distinguirlas.","Les llaunes originals eren blau marí per a tots els sabors. L'únic que els diferenciava era una petita il·lustració de la fruita i el nom del sabor, així que al lineal costava distingir-les.","The original cans were navy blue for every flavor. The only difference was a small fruit illustration and the flavor name, so they were hard to tell apart on the shelf."]],
@@ -1412,9 +1418,9 @@ const P = [
   sp.brush=true;
   // 02 · CHOOSE BETTER, new card text, no 33 cl / 3 cans
   ro.head=["CHOOSE BETTER","CHOOSE BETTER","CHOOSE BETTER"];
-  ro.short=["Rediseño del packaging de una marca de bebidas energéticas naturales. Originarios de la provincia de Girona.",
-            "Redisseny del packaging d'una marca de begudes energètiques naturals. Originaris a la província de Girona.",
-            "Packaging redesign for a natural energy drink brand. Originally from the province of Girona."];
+  ro.short=["Rediseño ficticio del packaging de una marca de bebidas energéticas naturales. Originarios de la provincia de Girona.",
+            "Redisseny fictici del packaging d'una marca de begudes energètiques naturals. Originaris a la província de Girona.",
+            "Fictional packaging redesign for a natural energy drink brand. Originally from the province of Girona."];
   ro.meta=ro.meta.map(m=>[m[0], m[1].map(v=>v.replace(/\s*·\s*(lata de 33 cl|llauna de 33 cl|33 cl can)/,'').replace(/^(3 latas|3 llaunes|3 cans)\s*·\s*/,'').replace(/^./,c=>c.toUpperCase()))]);
   // 03 · the gallery becomes the prototype in 3D
   gr.gal=[]; gr.phone3d=true;
@@ -1643,7 +1649,7 @@ function projectHTML(l,slug){
       <div class="dbtxt"><span class="mono">${pick(b.h,l)}</span><p>${pick(b.t,l)}</p></div></section>`;}).join('')}</div>`:'';
   const gal = p.gal.length?`<div class="gal"><span class="mono">${pick(UI.gallery,l)}</span><div class="cols">${p.gal.map(k=>fig(k,title(p,l))).join('')}</div>${p.galCap?`<p class="galcap">${pick(p.galCap,l)}</p>`:''}</div>`:'';
   return `<main><section class="ph${p.noimg?' noimg':''}">${p.noimg?'':`<div class="bg" style="background-image:url(${IMG[p.hero]})"></div><div class="bg2" style="background-image:url(${IMG[p.hero]})"></div>`}
-    <div class="wrap"><a class="back mono" href="${href(l,'projects')}">← ${pick(UI.back,l)}</a>
+    <div class="wrap"><div class="phtop"><a class="back mono" href="${href(l,'projects')}">← ${pick(UI.back,l)}</a>${p.lab?`<span class="phlab">${pick(p.lab,l)}</span>`:''}</div>
     <div><h1 class="display">${title(p,l)}</h1><p class="hd">${pick(p.head,l)}</p></div></div></section>
   <div class="wrap">${facts?`<div class="facts">${facts}</div>`:''}${p.k3d?k3HTML(l):''}${kc}${p.ba?baHTML(p,l):''}
     <div class="body"><div class="mono" style="color:var(--muted)">/ ${pick(UI.about,l)}</div><div>${secs}${list}${res}</div></div>
