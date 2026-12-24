@@ -483,6 +483,7 @@ h1,h2,h3,.display,.brand,.node,.bct{-webkit-mask-image:var(--grain);mask-image:v
 .m2 .leaves li{border-color:var(--ink)}
 .m2 .leaves a{color:var(--ink)}
 .m2 .leaves a:hover{background:var(--ink);color:#1F2624}
+.m2 .leaves li{overflow:hidden;isolation:isolate}.m2 .leaves li:hover{background:var(--ink)}
 .hop{color:var(--ink)}
 .ring{top:31%}
 .me{left:4%;width:94%}
@@ -1922,7 +1923,7 @@ for(let j=0;j<cs.length-1;j++){const a=cs[j].getBoundingClientRect(),b=cs[j+1].g
    Scrolling (up or down) is plain native scrolling; the hash and the nav follow the section in view. */
 const MAINPG=['home','projects','about','contact'];
 const docOf=s=> s.lang==='en' ? 'en' : (MAINPG.includes(s.page) ? 'main' : 'proj');
-let curDoc=null, curLang=null, spyLock=0, userMoved=false;
+let curDoc=null, curLang=null, spyLock=0, userMoved=false, backY=null;
 const lockSpy=ms=>{ spyLock=performance.now()+ms; };
 const navH=()=>{ const n=document.querySelector('.nav'); return n ? n.getBoundingClientRect().height : 0; };
 const asSec=(html,id)=> html.replace(/^\s*<main>/,`<div class="pgsec" id="pg-${id}" data-pg="${id}">`).replace(/<\/main>\s*$/,'</div>');
@@ -1959,14 +1960,22 @@ function render(){
     ph=null; initK3(); initForm(s.lang); initBB(s.lang); collectRV();
   } else setNav(s.page);
   if(smooth) return;                      // the caller places the scroll
+  if(backY!=null){ const by=backY; window.scrollTo({top:by,behavior:'instant'}); lockSpy(400); requestAnimationFrame(()=>{ if(backY===by) window.scrollTo({top:by,behavior:'instant'}); }); return; }
   const y = s.page==='home' ? 0 : secTop(s.page);
   window.scrollTo({top:Math.max(0,y),behavior:'instant'});
   if(!fresh && !reduce){ const dc=document.getElementById('doc'); if(dc){ dc.classList.remove('jumped'); void dc.offsetWidth; dc.classList.add('jumped'); } }
   lockSpy(fresh ? 150 : 300);
 }
 // keep the landing spot right once fonts and images have settled (only if the visitor hasn't scrolled yet)
-const settle=()=>{ if(userMoved || curDoc==='en' || state.page==='home') return; window.scrollTo({top:Math.max(0,secTop(state.page)),behavior:'instant'}); lockSpy(150); };
-['wheel','touchstart','keydown','pointerdown'].forEach(ev=>addEventListener(ev,()=>{userMoved=true;},{passive:true}));
+const settle=()=>{ if(!userMoved && backY!=null){ window.scrollTo({top:backY,behavior:'instant'}); lockSpy(150); return; } if(userMoved || curDoc==='en' || state.page==='home') return; window.scrollTo({top:Math.max(0,secTop(state.page)),behavior:'instant'}); lockSpy(150); };
+['wheel','touchstart','keydown','pointerdown'].forEach(ev=>addEventListener(ev,()=>{userMoved=true; backY=null;},{passive:true}));
+// each history entry remembers its scroll; going back or forward puts the visitor where they were
+try{ history.scrollRestoration='manual'; }catch(_){}
+const saveY=()=>{ try{ history.replaceState(Object.assign({},history.state,{y:scrollY}),''); }catch(_){} };
+let saveT=0; addEventListener('scroll',()=>{ clearTimeout(saveT); saveT=setTimeout(saveY,120); },{passive:true});
+document.addEventListener('click',e=>{ if(e.target.closest('a[href]')) saveY(); },true);
+addEventListener('pagehide',saveY);
+addEventListener('popstate',e=>{ const y=e.state&&typeof e.state.y==='number'?e.state.y:null; backY=y; userMoved=false; if(y!=null) setTimeout(()=>{ if(backY===y && !userMoved) settle(); },700); });
 addEventListener('load',settle); if(document.fonts) document.fonts.ready.then(settle);
 // the section in view drives the hash and the nav, without reloading anything
 function spy(){
@@ -1974,7 +1983,7 @@ function spy(){
   const secs=document.querySelectorAll('.pgsec'); if(!secs.length) return;
   const lim=navH()+innerHeight*.35; let cur=secs[0].dataset.pg;
   for(const sc of secs){ if(sc.getBoundingClientRect().top<=lim) cur=sc.dataset.pg; }
-  if(cur!==state.page){ state.page=cur; history.replaceState(null,'',href(state.lang,cur)); setNav(cur); }
+  if(cur!==state.page){ state.page=cur; history.replaceState({y:scrollY},'',href(state.lang,cur)); setNav(cur); }
 }
 addEventListener('scroll',spy,{passive:true});
 // a link to the section we are already in still scrolls to it
