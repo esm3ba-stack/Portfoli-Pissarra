@@ -1923,7 +1923,16 @@ for(let j=0;j<cs.length-1;j++){const a=cs[j].getBoundingClientRect(),b=cs[j+1].g
    Scrolling (up or down) is plain native scrolling; the hash and the nav follow the section in view. */
 const MAINPG=['home','projects','about','contact'];
 const docOf=s=> s.lang==='en' ? 'en' : (MAINPG.includes(s.page) ? 'main' : 'proj');
-let curDoc=null, curLang=null, spyLock=0, userMoved=false, backY=null;
+let curDoc=null, curLang=null, spyLock=0, userMoved=false, backY=null, retCard=null, lastHop=null;
+// keep the page on a target while images and fonts finish laying it out (stops at the visitor's first move)
+let holdId=0;
+function holdScroll(target,ms=2200){
+  const id=++holdId, end=performance.now()+ms, root=document.documentElement; userMoved=false; root.style.overflowAnchor='none';
+  const step=()=>{ if(id!==holdId) return; if(userMoved || performance.now()>end){ root.style.overflowAnchor=''; backY=null; return; }
+    const y=target(); if(y!=null && Math.abs(scrollY-y)>2){ window.scrollTo({top:y,behavior:'instant'}); } lockSpy(250); requestAnimationFrame(step); };
+  step();
+}
+const cardY=(slug,l)=>{ const a=document.querySelector(`.sc a.t[href="${href(l,slug)}"]`); const c=a&&a.closest('.sc'); if(!c) return null; const ps=c.style.position; c.style.position='static'; const t=c.getBoundingClientRect().top+scrollY; c.style.position=ps; return Math.max(0,t-navH()-24); };
 const lockSpy=ms=>{ spyLock=performance.now()+ms; };
 const navH=()=>{ const n=document.querySelector('.nav'); return n ? n.getBoundingClientRect().height : 0; };
 const asSec=(html,id)=> html.replace(/^\s*<main>/,`<div class="pgsec" id="pg-${id}" data-pg="${id}">`).replace(/<\/main>\s*$/,'</div>');
@@ -1953,6 +1962,12 @@ function render(){
     window.scrollTo({top:0,behavior:'instant'}); ph=null; initK3(); RV=[]; return;
   }
   const fresh = d!==curDoc || s.lang!==curLang;
+  const prevPg = state ? state.page : null;
+  // coming out of a project into the main page: land where the visitor left it, or on that project's card
+  if(backY==null && fresh && d==='main' && curDoc==='proj' && prevPg && !MAINPG.includes(prevPg)){
+    if(lastHop && lastHop.to===prevPg && lastHop.from===s.page) backY=lastHop.y;
+    else if(s.page==='projects'){ retCard=prevPg; }
+  }
   state=s;
   if(fresh){
     curDoc=d; curLang=s.lang; userMoved=false;
@@ -1960,15 +1975,18 @@ function render(){
     ph=null; initK3(); initForm(s.lang); initBB(s.lang); collectRV();
   } else setNav(s.page);
   if(smooth) return;                      // the caller places the scroll
-  if(backY!=null){ const by=backY; window.scrollTo({top:by,behavior:'instant'}); lockSpy(400); requestAnimationFrame(()=>{ if(backY===by) window.scrollTo({top:by,behavior:'instant'}); }); return; }
+  if(retCard){ const rc=retCard; retCard=null; const l=s.lang; holdScroll(()=>cardY(rc,l)); return; }
+  if(backY!=null){ const by=backY; holdScroll(()=>by); return; }
   const y = s.page==='home' ? 0 : secTop(s.page);
   window.scrollTo({top:Math.max(0,y),behavior:'instant'});
   if(!fresh && !reduce){ const dc=document.getElementById('doc'); if(dc){ dc.classList.remove('jumped'); void dc.offsetWidth; dc.classList.add('jumped'); } }
   lockSpy(fresh ? 150 : 300);
 }
 // keep the landing spot right once fonts and images have settled (only if the visitor hasn't scrolled yet)
-const settle=()=>{ if(!userMoved && backY!=null){ window.scrollTo({top:backY,behavior:'instant'}); lockSpy(150); return; } if(userMoved || curDoc==='en' || state.page==='home') return; window.scrollTo({top:Math.max(0,secTop(state.page)),behavior:'instant'}); lockSpy(150); };
-['wheel','touchstart','keydown','pointerdown'].forEach(ev=>addEventListener(ev,()=>{userMoved=true; backY=null;},{passive:true}));
+const settle=()=>{ if(!userMoved && backY!=null){ const by=backY; holdScroll(()=>by,800); return; } if(userMoved || curDoc==='en' || state.page==='home') return; window.scrollTo({top:Math.max(0,secTop(state.page)),behavior:'instant'}); lockSpy(150); };
+['wheel','touchstart','keydown','pointerdown'].forEach(ev=>addEventListener(ev,()=>{userMoved=true; backY=null; retCard=null;},{passive:true}));
+// remember where a jump into a project started, so leaving the project brings the visitor back there
+document.addEventListener('click',e=>{ const a=e.target.closest('a[href^="#"]'); if(!a||!state) return; const m=(a.getAttribute('href')||'').match(/^#(es|ca|en)-(.+)$/); if(!m||MAINPG.includes(m[2])) return; if(curDoc==='main') lastHop={from:state.page,to:m[2],y:scrollY}; },true);
 // each history entry remembers its scroll; going back or forward puts the visitor where they were
 try{ history.scrollRestoration='manual'; }catch(_){}
 const saveY=()=>{ try{ history.replaceState(Object.assign({},history.state,{y:scrollY}),''); }catch(_){} };
